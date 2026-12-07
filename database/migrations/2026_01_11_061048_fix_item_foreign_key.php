@@ -12,13 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('items', function (Blueprint $table) {
-            // Hapus foreign key yang lama (yang mengarah ke tabel 'users')
-            $table->dropForeign(['user_id']);
-
-            // Buat foreign key baru yang mengarah ke 'master_users'
             $table->foreign('user_id')
                 ->references('id')
-                ->on('master_users')
+                ->on('users')
                 ->onDelete('set null');
         });
     }
@@ -27,7 +23,6 @@ return new class extends Migration
     {
         Schema::table('items', function (Blueprint $table) {
             $table->dropForeign(['user_id']);
-            $table->foreign('user_id')->references('id')->on('users');
         });
     }
 };

@@ -139,7 +139,7 @@ export function ItemForm({
                         }
                     />
                     {showSuggestions && suggestions.length > 0 && (
-                        <ul className="absolute z-[100] mt-1 max-h-60 w-full overflow-auto rounded-md border bg-white shadow-xl">
+                        <ul className="absolute z-[100] mt-1 max-h-60 w-full overflow-auto rounded-md border bg-white text-black shadow-xl">
                             {suggestions.map((ref, idx) => (
                                 <li
                                     key={idx}

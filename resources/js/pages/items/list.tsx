@@ -190,7 +190,7 @@ export default function ItemsList() {
                     {/* HEADER */}
                     <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
                         {/* BAGIAN SELECT FILTER */}
-                        <div className="grid grid-cols-2 gap-2 md:flex md:flex-row md:gap-4">
+                        <div className="grid grid-cols-2 gap-2 bg-white text-black md:flex md:flex-row md:gap-4">
                             <select
                                 value={filters.category}
                                 onChange={(e) =>

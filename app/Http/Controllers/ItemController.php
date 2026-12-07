@@ -182,8 +182,12 @@ class ItemController extends Controller
             'file_bast'   => 'nullable|file|mimes:pdf|max:10240',
         ];
 
+        // if ($currentUser && $currentUser->role === 'admin') {
+        //     $rules['user_id'] = 'required|integer';
+        // }
+
         if ($currentUser && $currentUser->role === 'admin') {
-            $rules['user_id'] = 'required|integer';
+            $rules['user_id'] = 'nullable|integer';
         }
 
         $validated = $request->validate($rules);
@@ -194,7 +198,8 @@ class ItemController extends Controller
         $item->status_id    = $validated['status'];
         $item->condition_id = $validated['condition'];
         $item->responsible  = $validated['responsible'];
-        $item->user_id      = ($currentUser->role === 'admin') ? $request->input('user_id') : $currentUser->id;
+        // $item->user_id      = ($currentUser->role === 'admin') ? $request->input('user_id') : $currentUser->id;
+        $item->user_id = ($currentUser->role === 'admin') ? ($request->input('user_id') ?: null): $currentUser->id;
 
         if (! $item->exists && (empty($validated['nup']) || $validated['nup'] == 0)) {
             $lastNup   = Item::query()->where('code', $validated['code'])->max('nup');
@@ -246,7 +251,8 @@ class ItemController extends Controller
             return redirect()->route('items.show', $item->id)->with('success', 'Berhasil diupdate');
         }
 
-        return redirect()->route('items.index')->with('success', 'Berhasil disimpan');
+        // Kembali ke halaman sebelumnya (filter, search, dan halaman tetap terjaga)
+        return redirect(url()->previous(route('items.index')))->with('success', 'Berhasil disimpan');
     }
 
     public function destroy(Item $item)
@@ -258,7 +264,7 @@ class ItemController extends Controller
         // Menghapus berdasarkan ID lewat query builder
         Item::query()->where('id', $item->id)->delete();
 
-        return redirect()->route('items.index');
+        return redirect(url()->previous(route('items.index')))->with('success', 'Berhasil dihapus');
     }
 
     public function downloadAllLabels(Request $request)
