@@ -16,7 +16,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
-use Spatie\Browsershot\Browsershot;
 
 class ItemController extends Controller
 {
@@ -347,7 +346,6 @@ class ItemController extends Controller
     {
         $roomName = $request->query('room');
 
-        // Pastikan query JSON menggunakan format yang benar
         $items = Item::query()
             ->where('location_values->room', '=', $roomName)
             ->with(['condition', 'user'])
@@ -357,28 +355,16 @@ class ItemController extends Controller
             return redirect()->back()->with('error', 'Data tidak ditemukan untuk ruangan ini.');
         }
 
-        $firstItem = $items->first();
-        // Ambil kode ruangan dari item pertama
+        $firstItem   = $items->first();
         $ruanganCode = $firstItem->location_values['room_code'] ?? '-';
 
-        // Gunakan fungsi view()->render() dengan benar
-        $html = view('reports.kir', [
+        $pdf = Pdf::loadView('reports.kir', [
             'items'        => $items,
             'ruangan_name' => $roomName,
             'ruangan_code' => $ruanganCode,
             'responsible'  => $firstItem->responsible ?? '-',
-        ])->render();
+        ])->setPaper('a4', 'portrait');
 
-        // Eksekusi Browsershot
-        $pdf = Browsershot::html($html)
-            ->setChromePath('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') // Sesuai MacBook Anda
-            ->format('A4')
-            ->showBackground() // Agar warna background header tabel muncul
-            ->margins(10, 10, 10, 10)
-            ->pdf();
-
-        return response($pdf)
-            ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="KIR-' . str_replace(' ', '_', $roomName) . '.pdf"');
+        return $pdf->stream('KIR-' . str_replace(' ', '_', $roomName) . '.pdf');
     }
 }
