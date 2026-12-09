@@ -47,15 +47,7 @@
             font-size: 8pt;
         }
 
-        /* Definisi Lebar Kolom yang Akurat (Total harus ~530pt) */
-        .col-no    { width: 18pt !important; }  /* Sangat sempit untuk angka 1-2 digit */
-        .col-kode  { width: 45pt; }
-        .col-nup   { width: 20pt; }
-        .col-nama  { width: 80pt; }
-        .col-merk  { width: 50pt; }
-        .col-kond  { width: 40pt; }
-        .col-user  { width: 100pt; }
-        .col-ket   { width: 122pt; } /* Sisa ruang diberikan ke keterangan */
+        .left { text-align: left; padding-left: 4px !important; }
 
         .text-center { text-align: center; }
         
@@ -117,19 +109,19 @@
         </tr>
     </table>
 
-    <table class="main-table">
+        <table class="main-table">
         <thead>
             <tr>
-                <th class="col-no">No</th>
-                <th class="col-kode">Kode Barang</th>
-                <th class="col-nup">NUP</th>
-                <th class="col-nama">Nama Barang</th>
-                <th class="col-merk">Merk</th>
-                <th class="col-kond">Kondisi</th>
-                <th class="col-user">Pengguna</th>                
+                <th style="width: 5%">No</th>
+                <th style="width: 14%">Kode Barang</th>
+                <th style="width: 7%">NUP</th>
+                <th style="width: 24%">Nama Barang</th>
+                <th style="width: 21%">Merk</th>
+                <th style="width: 11%">Kondisi</th>
+                <th style="width: 18%">Pengguna</th>
             </tr>
             <tr class="col-numbers text-center">
-                <td class="col-no">1</td>
+                <td>1</td>
                 <td>2</td>
                 <td>3</td>
                 <td>4</td>
@@ -144,19 +136,18 @@
                     $attrs = is_string($item->attributes) ? json_decode($item->attributes, true) : ($item->attributes ?? []);
                 @endphp
                 <tr>
-                    <td class="col-no text-center">{{ $index + 1 }}</td>
+                    <td class="text-center">{{ $index + 1 }}</td>
                     <td class="text-center">{{ $item->code }}</td>
                     <td class="text-center">{{ $item->nup ?? '1' }}</td>
-                    <td class="text-center">{{ $item->name }}</td>
-                    <td class="text-center">{{ $attrs['merk'] ?? ($attrs['tipe'] ?? '-') }}</td>
+                    <td class="left">{{ $item->name }}</td>
+                    <td class="left">{{ $attrs['merk'] ?? ($attrs['tipe'] ?? '-') }}</td>
                     <td class="text-center">{{ $item->condition?->name ?? '-' }}</td>
-                    <td class="text-center">{{ $item->user?->name ?? '-' }}</td>                    
+                    <td class="left">{{ $item->user?->name ?? '-' }}</td>
                 </tr>
             @empty
                 @for($i = 1; $i <= 10; $i++)
                 <tr>
-                    <td class="col-no" style="height: 20px;"></td>
-                    @for($j=0; $j<7; $j++) <td></td> @endfor
+                    @for($j = 0; $j < 7; $j++) <td style="height: 20px;"></td> @endfor
                 </tr>
                 @endfor
             @endforelse
